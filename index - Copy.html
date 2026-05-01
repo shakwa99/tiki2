@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة مرعبة</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:black;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:red;
+}
+
+h1{
+    font-size:60px;
+    text-shadow:0 0 20px red;
+    animation:shake 0.1s infinite;
+}
+
+p{
+    text-align:center;
+    margin-top:20px;
+    color:white;
+    font-size:20px;
+}
+
+.box{
+    text-align:center;
+}
+
+.flash{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:red;
+    opacity:0;
+    animation:flash 2s infinite;
+}
+
+@keyframes flash{
+    0%{opacity:0;}
+    50%{opacity:0.2;}
+    100%{opacity:0;}
+}
+
+@keyframes shake{
+    0%{transform:translate(0);}
+    25%{transform:translate(2px,-2px);}
+    50%{transform:translate(-2px,2px);}
+    75%{transform:translate(2px,2px);}
+    100%{transform:translate(-2px,-2px);}
+}
+
+img{
+    width:250px;
+    margin-top:20px;
+    border-radius:20px;
+    box-shadow:0 0 40px red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flash"></div>
+
+<div class="box">
+    <h1>⚠ تم اختراق جهازك ⚠</h1>
+    <p>لا تحاول إغلاق الصفحة...</p>
+
+    
+</div>
+
+<audio autoplay loop>
+    <source src="https://www.soundjay.com/horror/sounds/horror-ambience-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+setInterval(() => {
+    document.title = "☠️ SYSTEM HACKED ☠️";
+}, 1000);
+
+setTimeout(() => {
+    alert("تم الوصول إلى ملفاتك...");
+}, 3000);
+</script>
+
+</body>
+</html>
